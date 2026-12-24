@@ -1,0 +1,8 @@
+Everything on this page was drawn for it. No photographs and no logo of the yard are used.
+
+Boat, engines, interior, chain: our own 3D drawing (src/boat.py, src/boat2.py), worked up from the published dimensions of the AT43. Details and layout differ from the real boat.
+Clouds: our own calculation (src/clouds.py). Sea, foam, spray, light under water: calculated in the browser (src/sea.js, src/spray.js, src/under.js).
+Pictures in img/: taken from the same scene (src/stills.py).
+
+Code: three.js (MIT), Lenis (MIT).
+Type: Marcellus by Brian J. Bonislawsky, Mulish by Vernon Adams and others (both SIL Open Font License), from Google Fonts.
