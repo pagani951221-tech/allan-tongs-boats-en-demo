@@ -1,0 +1,68 @@
+/* photo version, shared. --n = number of pictures less one; --bh = height of the panel at the bottom, 0px = words lie on the picture */
+.photo .pv{position:relative;overflow:clip;padding:0;margin:0;height:calc(100vh + var(--n)*64vh);height:calc(100svh + var(--n)*64svh);display:flex;flex-direction:column}
+/* 60px more than the screen: no gap when the phone hides its address bar; the margin keeps it in place at the last picture */
+.pw{position:sticky;top:0;flex:none;margin-bottom:-60px;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.photo .skip{position:absolute;left:-999px}.photo .skip:focus{left:8px;top:8px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.ps{position:absolute;inset:0;overflow:hidden;visibility:hidden;isolation:isolate;background:var(--w,#999)}.ps.on{visibility:visible}
+.ps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;color:transparent;-webkit-user-drag:none}
+.cut{pointer-events:none}
+/* words: place and size in cqw/cqh, the m ones for phones; --b counts from the visible lower edge */
+.pt{position:absolute;margin:0;color:var(--k,#fff);white-space:nowrap;left:var(--x,auto);right:var(--r,auto);top:var(--y,auto);bottom:calc(var(--b,auto) + 60px);font-size:var(--s)}.pt span{display:block}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}.fx .fxl{position:absolute;overflow:hidden;will-change:transform}.fx .fxh{position:absolute;inset:0;will-change:transform}
+.pb{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.py>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}.py>.on{opacity:1;visibility:visible;transition:opacity .45s .3s}
+.pn{display:flex}.pn button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* the strip that leads to the other version */
+.ver{display:flex;align-items:center;gap:2px;height:44px;border-radius:0;padding:0 var(--vg,20px);background:var(--vb,#fff);color:var(--vk,#222);font-size:15px;line-height:1}
+/* many sites hide their nav links on phones; this strip must stay */
+.photo nav.ver a{display:inline-flex}.ver span{margin-right:auto}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.ver a:last-child{margin-right:-10px}.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.ver a:hover{text-decoration:underline;text-underline-offset:7px}
+@media(max-aspect-ratio:1/1){.photo .pv{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.pt{left:var(--mx,auto);right:var(--mr,auto);top:var(--my,auto);bottom:calc(var(--mb,auto) + 60px);font-size:var(--ms)}}
+/* tablets held upright, and phones held sideways: the same words, smaller */
+@media(max-aspect-ratio:1/1) and (min-width:600px){.pt{font-size:calc(var(--ms)*.76)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.pt{font-size:calc(var(--s)*.68)}.ps:first-child .pt{top:max(var(--y),68px)}}
+/* picture 1 (.p1): the shop's name (.nm) stands behind the thing in front: photo, name, the cut-out {{C}}, and on top what the shop sells and where (.wh).
+   --by = the line the letters stand on, counted from the middle of the photo in photo heights, so it moves with the photo; --nh = height of the whole name in letter sizes; --ht = kept free at the top; --bl = where the font has its base line; --up = photo and words moved up;
+   --po = which part of the photo stays when the window is wide and low: .5 the middle, .2 more of the top, so that there is more wall for the name */
+.p1{--ih:max(100cqh,62.5cqw);--ht:80px;--up:0px;--po:.5;--ba:calc(50cqh + var(--by)*var(--ih) - var(--up) + (.5 - var(--po))*(var(--ih) - 100cqh));--fb:min(var(--s),(var(--ba) - var(--ht))/var(--nh))}
+.photo .p1>h1{position:static}.photo .pt.nm{z-index:0;line-height:.84;font-size:calc(var(--z,1)*var(--fb));top:calc(var(--ba) + (var(--dy,0) - var(--bl)*var(--z,1))*var(--fb));bottom:auto;left:var(--x,auto);right:var(--r,auto)}
+.photo .pt.wh{z-index:3;top:var(--wy,auto);bottom:var(--wb,auto);left:var(--x,auto);right:var(--r,auto);max-width:var(--ww,none);white-space:normal;text-wrap:balance;font-size:var(--ws);line-height:1.1;letter-spacing:-.015em}
+.wh small{display:block;margin-top:.45em;font-size:max(.5em,1.06rem);line-height:1.3;letter-spacing:0;font-weight:500}
+.p1 img{translate:0 calc(-1*var(--up));object-position:50% calc(var(--po)*100%)}.ps .cut img{z-index:2}
+/* the name is on the picture already, so the small one in the header waits for picture 2 */
+.photo header :is(.brand,.name,.name+small,.demo){transition:opacity .3s,visibility .3s}.photo:has(.pw>.p1.on) header :is(.brand,.name,.name+small,.demo){opacity:0;visibility:hidden}
+.pw>.p1 .nm{animation:rise 1.2s .15s cubic-bezier(.16,1,.3,1) both}@keyframes rise{from{opacity:0;translate:0 18%}}
+@media(max-aspect-ratio:1/1){.p1{--ih:max(100cqh,166.667cqw)}}
+@media(prefers-reduced-motion:reduce){.pw>.p1 .nm{animation:none}}
+
+/* ── Allan Tongs: photos */
+body{--vb:#fff;--vk:var(--ink);--vg:var(--pad)}
+.no3d .photo #head{position:absolute;inset:44px 0 auto;background:none;box-shadow:none;color:var(--hk)}.photo header::before{display:none}.photo .brand .uc{color:inherit}
+.photo .pv{padding:0}.pt{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:.9}.ps .pt{z-index:1}
+.ps:not(.p1) .pt:not(.s){left:4.2cqw;bottom:calc(3cqh + 268px)}
+.pt.s{left:4.6cqw;bottom:calc(3cqh + 156px);height:4.4em;width:min(32em,50cqw);white-space:normal;font:400 clamp(1.12rem,1.45cqw,1.6rem)/1.45 Mulish,system-ui,sans-serif;letter-spacing:0}
+.dk::after{content:"";position:absolute;inset:0;background:linear-gradient(14deg,rgba(4,26,36,.9),rgba(4,26,36,.62) 42%,transparent 72%);pointer-events:none}
+.p1::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(4,40,46,.4),transparent 16%,transparent 60%,rgba(4,34,42,.74));pointer-events:none;z-index:2}
+/* six signal flags on a halyard: A, T, O, N, G, S */
+.hoist{position:absolute;left:0;right:0;bottom:3svh;justify-content:flex-end;gap:14px;padding:5px var(--pad) 0}
+.hoist::before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:rgba(255,255,255,.85);box-shadow:0 0 3px rgba(4,26,36,.6)}
+.photo .hoist button{width:72px;height:56px;padding:0;background:none;display:block}
+.hoist i{display:block;width:66px;height:50px;margin:0 auto;transform-origin:50% 0;filter:drop-shadow(0 4px 6px rgba(4,26,36,.36));transition:transform .5s cubic-bezier(.2,.9,.3,1.1);opacity:1}
+.hoist [aria-pressed=true] i{transform:scale(1.26)}.hoist [aria-pressed=true]{z-index:2;position:relative}
+@media(hover:hover){.hoist button:not([aria-pressed=true]):hover i{transform:scale(1.12)}}
+.fa{background:linear-gradient(90deg,#FBFBF8 50%,#1B57A8 50%);clip-path:polygon(0 0,100% 0,76% 50%,100% 100%,0 100%)}.ft{background:linear-gradient(90deg,#C8202F 33.3%,#FBFBF8 33.3% 66.6%,#1B57A8 66.6%)}.fo{background:linear-gradient(to top right,#F4C61F 50%,#C8202F 50%)}
+.fn{background:conic-gradient(#FBFBF8 25%,#1B57A8 0 50%,#FBFBF8 0 75%,#1B57A8 0) 0 0/50% 50%}.fg{background:repeating-linear-gradient(90deg,#F4C61F 0 16.66%,#1B57A8 16.66% 33.33%)}.fs{background:linear-gradient(#1B57A8,#1B57A8) 50%/44% 46% no-repeat,#FBFBF8}
+.pt.s .btn{background:#F3EFD9;color:#0a2a34}
+.engs{margin:clamp(30px,3.4vw,56px) 0 clamp(36px,5vw,72px);display:grid;grid-template-columns:auto auto 1fr;gap:12px 30px;align-items:center}.engs h3{font-size:clamp(26px,2.4vw,38px)}.photo .engs .fact{margin:0;opacity:1}
+@media(max-aspect-ratio:1/1){
+  .ps:not(.p1) .pt:not(.s){left:5cqw;bottom:calc(208px + 60px)}.pt.s{left:5.4cqw;right:5cqw;width:auto;bottom:calc(88px + 60px);height:104px;font-size:1.13rem}
+  .dk::after{background:linear-gradient(transparent 38%,rgba(4,26,36,.86) 74%)}.p1::after{background:linear-gradient(rgba(4,40,46,.36),transparent 14%,transparent 52%,rgba(4,34,42,.94) 78%)}
+  .hoist{bottom:max(18px,env(safe-area-inset-bottom));gap:0;justify-content:space-between;padding:4px 16px 0}.hoist::before{top:2px}.photo .wk .pt.s{right:31cqw}
+  .photo .hoist button{width:15.6%;min-width:44px;padding:0}.hoist i{width:86%;height:42px}.hoist [aria-pressed=true] i{transform:scale(1.2)}
+}
+@media(max-width:760px){.engs{grid-template-columns:1fr}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.hoist{bottom:8px;gap:0;padding-top:4px}.hoist::before{top:2px}.photo .hoist button{width:54px;height:44px}.hoist i{width:48px;height:38px}.pt.s{bottom:124px;height:auto;width:60cqw;font-size:1.06rem}.ps:not(.p1) .pt:not(.s){bottom:calc(122px + 60px)}}
+/* picture 1: the name on the water, behind the yacht and its wake */
+.p1{--bl:.765;--by:-.02;--s:15.2cqw;--nh:.73;--ht:84px}.n1{--x:calc(38.6cqw - 2.071*var(--fb))}.n2{--x:60.6cqw}
+.wh{--x:4.2cqw;--wb:calc(3cqh + 190px);--ww:29cqw;--ws:clamp(1.9rem,3.2cqw,4rem);color:#fff}.photo .wh small{font:500 max(.36em,1.08rem)/1.42 Mulish,system-ui,sans-serif}
+@media(max-aspect-ratio:1/1){.p1{--by:-.045;--s:36.6cqw;--nh:1.66;--ht:74px}.n1{--x:4.4cqw;--z:1.18;--dy:-.79}.n2{--x:4.6cqw}.wh{--x:5.4cqw;--wb:186px;--ww:88cqw;--ws:min(10cqw,4rem)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.p1{--by:-.12;--ht:72px}.wh{--wb:158px;--ww:35cqw;--ws:1.4rem}.photo .wh small{font-size:1rem}}

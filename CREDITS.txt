@@ -6,3 +6,14 @@ Pictures in img/: taken from the same scene (src/stills.py).
 
 Code: three.js (MIT), Lenis (MIT).
 Type: Marcellus by Brian J. Bonislawsky, Mulish by Vernon Adams and others (both SIL Open Font License), from Google Fonts.
+
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-25
+sea  / https://unsplash.com/photos/Xrat-BNeN6A
+top  / https://unsplash.com/photos/st0s-rXJAME
+wake / https://unsplash.com/photos/8AEWaweC3BE
+hull / https://unsplash.com/photos/af_t7Syv6JU
+helm / https://unsplash.com/photos/LpqkKgiOnlc
+bayp / https://unsplash.com/photos/Xa8xC9yLgsU
+bay  / https://unsplash.com/photos/ZET4x9unEvA
+bow  / https://unsplash.com/photos/gjT-kQbUK5I
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. No AI-generated images.
